@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.idea/
+.vscode/
+.env
+.env.*
+*.bak
+
+# 本地账本运行时数据
+blockchaindemo/data/
