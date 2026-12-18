@@ -18,7 +18,7 @@ qukuailianluodi/
 │   ├── bendiCunchu.js     # 本地账本 JSON 持久化
 │   ├── jiedianFuwu.js     # 节点 HTTP API（nodeinfo/blocks/mineBlock/peers/sync）
 │   ├── shuruShanglian.js  # 交互式录入溯源信息并上链
-│   ├── cli.js             # Vorpal 命令行（connect/mine/blockchain/peers...）
+│   ├── cli.js             # 课程交互命令参考（当前节点使用启动参数运行）
 │   ├── test-p2p.js        # P2P 模块单元测试
 │   └── mine-demo.js       # 通过 API 写入示例溯源数据（演示用）
 └── fontend/               # 前端可视化（Vue3 + Vite + axios）

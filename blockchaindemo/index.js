@@ -43,39 +43,34 @@ function jiexiQidongCanshu(canshuShuzu) {
 
 const qidongCanshu = jiexiQidongCanshu(process.argv.slice(2));
 
-// 未传端口参数时，保留原有的 Vorpal 交互式命令行
-if (!qidongCanshu.p2pDuankou && !qidongCanshu.apiDuankou) {
-    const vorpal = require('vorpal')();
-    vorpal.use(require('./cli.js'));
-} else {
-    const p2pDuankou = qidongCanshu.p2pDuankou || 2727;
-    const apiDuankou = qidongCanshu.apiDuankou || 3001;
-    const cunchuLujing = path.join(__dirname, 'data', `chain-${p2pDuankou}.json`);
+// 未传端口参数时默认启动供应商节点；交互录入使用 npm run shuru
+const p2pDuankou = qidongCanshu.p2pDuankou || 2727;
+const apiDuankou = qidongCanshu.apiDuankou || 3001;
+const cunchuLujing = path.join(__dirname, 'data', `chain-${p2pDuankou}.json`);
 
-    // 1. 初始化区块链与 P2P 实例
-    const blockchain = new Blockchain(cunchuLujing);
-    const p2p = new PeerToPeer(blockchain);
+// 1. 初始化区块链与 P2P 实例
+const blockchain = new Blockchain(cunchuLujing);
+const p2p = new PeerToPeer(blockchain);
 
-    // 2. 启动 P2P TCP 监听
-    p2p.startServer(p2pDuankou);
+// 2. 启动 P2P TCP 监听
+p2p.startServer(p2pDuankou);
 
-    // 3. 启动节点 HTTP API 服务
-    qidongJiedianFuwu({
-        apiDuankou,
-        jiedianJuese: qidongCanshu.juese,
-        blockchain,
-        p2p
-    });
+// 3. 启动节点 HTTP API 服务
+qidongJiedianFuwu({
+    apiDuankou,
+    jiedianJuese: qidongCanshu.juese,
+    blockchain,
+    p2p
+});
 
-    // 4. 稍作延迟后自动连接启动参数指定的邻居节点
-    if (qidongCanshu.linjuLiebiao.length > 0) {
-        setTimeout(() => {
-            qidongCanshu.linjuLiebiao.forEach((linju) => {
-                const [host, port] = linju.split(':');
-                if (host && port) {
-                    p2p.connectToPeer(host, Number(port));
-                }
-            });
-        }, 500);
-    }
+// 4. 稍作延迟后自动连接启动参数指定的邻居节点
+if (qidongCanshu.linjuLiebiao.length > 0) {
+    setTimeout(() => {
+        qidongCanshu.linjuLiebiao.forEach((linju) => {
+            const [host, port] = linju.split(':');
+            if (host && port) {
+                p2p.connectToPeer(host, Number(port));
+            }
+        });
+    }, 500);
 }

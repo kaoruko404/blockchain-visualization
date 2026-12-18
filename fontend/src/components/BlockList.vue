@@ -35,7 +35,7 @@
             <button @click="fetchBlocks" class="refresh-btn">刷新区块链</button>
             <div class="auto-refresh">
                 <label for="auto-refresh">
-                    <input type="checkbox" v-model="autoRefresh">shuaxin
+                    <input type="checkbox" v-model="autoRefresh">自动刷新
                 </label>
             </div>
         </div>
@@ -66,7 +66,7 @@
                     </div>
                 </div>
                 <div v-if="index < blocks.length - 1" class="chain-link">
-                    <div class="arrow">👇</div>
+                    <div class="arrow" aria-hidden="true">↓</div>
                 </div>
             </div>
         </div>
@@ -266,7 +266,7 @@ h1 {
 .node-btn.active {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     border-color: #667eea;
-    color: greenyellow;
+    color: #ffffff;
     box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
 }
 
